@@ -1,7 +1,7 @@
 ---
-description: Sinh manual test cases nhanh từ requirements (QUICK mode — không qua quy trình 6 bước).
-skills:
-  - rbt_manual_testing
+name: generate_testcases_from_requirements
+description: >-
+  Sinh manual test cases nhanh từ requirements (QUICK mode — không qua quy trình 6 bước).
 ---
 
 > **BẮT BUỘC (MANDATORY SKILL):** Bạn PHẢI nạp và đọc kỹ nội dung của skill **`rbt_manual_testing`** (tại `.agent/skills/rbt_manual_testing/SKILL.md`) trước khi bắt đầu thực hiện tác vụ này. Sử dụng **Mode QUICK** của skill.

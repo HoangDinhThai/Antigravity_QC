@@ -1,5 +1,5 @@
 ---
-name: QA Automation Engineer
+name: qa_automation_engineer
 description: Skill hỗ trợ agent thực hiện các tác vụ QA automation testing bao gồm generate test cases, automation scripts, API tests, locators, phân tích flaky tests, và tạo test data.
 ---
 

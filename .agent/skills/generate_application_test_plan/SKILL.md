@@ -1,9 +1,7 @@
 ---
-description: Khám phá ứng dụng web, sinh test plan và test scenarios. Hỗ trợ 2 mode — PLAN (chỉ test plan) và FULL (test plan + automation skeleton).
-skills:
-  - qa_automation_engineer
-  - requirements_analyzer
-  - ui_debug_agent
+name: generate_application_test_plan
+description: >-
+  Khám phá ứng dụng web, sinh test plan và test scenarios. Hỗ trợ 2 mode — PLAN (chỉ test plan) và FULL (test plan + automation skeleton).
 ---
 
 # Workflow: Khám Phá Ứng Dụng & Sinh Test Plan

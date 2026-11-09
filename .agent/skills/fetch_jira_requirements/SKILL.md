@@ -1,7 +1,7 @@
 ---
-description: Lấy Requirements / User Stories từ Jira ticket và lưu thành file markdown hoặc JSON.
-skills:
-  - jira_integration
+name: fetch_jira_requirements
+description: >-
+  Lấy Requirements / User Stories từ Jira ticket và lưu thành file markdown hoặc JSON.
 ---
 
 # Workflow: Fetch Jira Requirements

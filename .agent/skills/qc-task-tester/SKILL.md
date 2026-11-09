@@ -15,7 +15,7 @@ Kỹ năng này định nghĩa quy trình chuẩn mực từ A-Z để AI đóng
 > **CÁC NGUYÊN TẮC BẤT BIẾN (MANDATORY RULES):**
 > 1. **🖥️ Môi trường & Viewport:** Bắt buộc chạy trình duyệt thật (**headed mode**: `headless: false`) với desktop viewport chuẩn **`1920x1080`**. Headless chỉ dùng khi test đã pass hoặc trên CI.
 > 2. **🔐 Phiên đăng nhập có sẵn (Persistent Context):** Sử dụng thư mục profile Chrome đã đăng nhập sẵn tại:
->    `/home/thai.hoang.dinh/VNTEST/scratch/vntest-manual-login` (không đăng nhập lại từ đầu gây mất session).
+>    `scratch/vntest-manual-login` trong thư mục gốc dự án (không đăng nhập lại từ đầu gây mất session).
 > 3. **🔍 Inspect DOM Thực tế:** Bắt buộc inspect DOM/HTML thực tế trên trình duyệt — **TUYỆT ĐỐI KHÔNG ĐOÁN LOCATOR**. Verify locator chạy được trước khi dùng.
 > 4. **🛑 Cổng Phê Duyệt (Approval Gate - TUYỆT ĐỐI BẮT BUỘC):**
 >    - **TUYỆT ĐỐI KHÔNG TỰ Ý ĐẨY COMMENT HOẶC TẠO BUG LÊN BACKLOG.**
@@ -78,18 +78,20 @@ Kỹ năng này định nghĩa quy trình chuẩn mực từ A-Z để AI đóng
 
 1. **Cấu hình môi trường:**
    - **Base URL:** `https://vntest-lims.pirago.work` (hoặc URL môi trường chỉ định).
-   - **User Data Profile:** `/home/thai.hoang.dinh/VNTEST/scratch/vntest-manual-login`.
-   - **Browser Executable:** `/usr/bin/google-chrome` (hoặc Chromium tương thích).
+   - **User Data Profile:** `path.resolve(process.cwd(), 'scratch', 'vntest-manual-login')`.
+   - **Browser Channel:** `channel: 'chrome'` (hoặc Chromium tương thích trên Windows/Linux).
    - **Viewport & Window:** `{ width: 1920, height: 1080 }` với args `['--window-size=1920,1080', '--no-sandbox']`.
    - **Thư mục lưu Evidence:** `Evidence/{YYYY-MM-DD}/` (hoặc `Evidence/{YYYY-MM-DD}/{task_name}/`).
 
 2. **Mẫu khởi tạo Playwright script chuẩn:**
    ```javascript
+   import path from 'path';
    import { chromium } from 'playwright-core';
 
-   const context = await chromium.launchPersistentContext('/home/thai.hoang.dinh/VNTEST/scratch/vntest-manual-login', {
+   const userDataDir = path.resolve(process.cwd(), 'scratch', 'vntest-manual-login');
+   const context = await chromium.launchPersistentContext(userDataDir, {
      headless: false,
-     executablePath: '/usr/bin/google-chrome',
+     channel: 'chrome',
      viewport: { width: 1920, height: 1080 },
      args: ['--window-size=1920,1080', '--no-sandbox', '--disable-dev-shm-usage'],
    });

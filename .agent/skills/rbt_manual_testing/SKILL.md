@@ -1,5 +1,5 @@
 ---
-name: RBT Manual Testing
+name: rbt_manual_testing
 description: Master skill sinh manual test cases chuẩn cho dự án VNTEST với 2 modes — QUICK (sinh nhanh từ requirements) và FULL RBT (quy trình AI-RBT 6 bước có đánh giá rủi ro).
 ---
 

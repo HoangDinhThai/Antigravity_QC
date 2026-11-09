@@ -1,5 +1,5 @@
 ---
-name: pi:devlog
+name: piranet-devlog
 description: >
   Register Piranet devlogs via MCP tools. Use when user says "devlog", "nhập devlog", "log time",
   "ghi nhận giờ", "register devlog", mentions issue codes (OE-10, PRJ-5), or wants to log work hours

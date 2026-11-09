@@ -1,7 +1,7 @@
 ---
-description: Đẩy kết quả test automation (Playwright/JUnit/Allure) lên Xray Test Management.
-skills:
-  - jira_integration
+name: import_test_results_xray
+description: >-
+  Đẩy kết quả test automation (Playwright/JUnit/Allure) lên Xray Test Management.
 ---
 
 # Workflow: Import Test Results to Xray

@@ -1,10 +1,7 @@
 ---
-description: Convert manual test cases into automation scripts autonomously using the 6-step AI-RBT Framework via Antigravity Capabilities.
-skills:
-  - qa_automation_engineer
-  - ui_debug_agent
-  - smart_locator_agent
-  - test_data_generator
+name: generate_automation_from_testcases
+description: >-
+  Convert manual test cases into automation scripts autonomously using the 6-step AI-RBT Framework via Antigravity Capabilities.
 ---
 
 # Workflow: Sinh Automation Scripts từ Manual Test Cases

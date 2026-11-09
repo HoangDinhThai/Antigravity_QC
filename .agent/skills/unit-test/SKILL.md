@@ -1,11 +1,9 @@
 ---
-name: pi:unit-test
-description: "Multi-framework unit testing with phased commands. Bootstraps test environment, writes tests, runs suites with coverage. Supports PHP/Laravel (PHPUnit/Pest), Node.js (Nuxt, Next, Nest, Express), Vue 3, React."
-user-invocable: true
-when_to_use: "Invoke to write unit tests, bootstrap test env, run test suites, or check coverage."
-category: testing
-keywords: [unit-test, testing, vitest, jest, phpunit, pest, coverage, TDD, mock]
-argument-hint: "[init|run|coverage|<file-path>|<description>]"
+name: unit-test
+description: >-
+  Multi-framework unit testing with phased commands. Invoke to write unit tests,
+  bootstrap test env, run test suites, or check coverage. Supports PHP/Laravel
+  (PHPUnit/Pest), Node.js (Nuxt, Next, Nest, Express), Vue 3, and React.
 ---
 
 # `/pi:unit-test` — Phased Multi-Framework Testing

@@ -1,7 +1,7 @@
 ---
-description: Generate Requirements content from a provided website module
-skills:
-  - requirements_analyzer
+name: generate_requirements_from_website
+description: >-
+  Generate Requirements content from a provided website module
 ---
 
 # Workflow: Generate Requirements from Website Module

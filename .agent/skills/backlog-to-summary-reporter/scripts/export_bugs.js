@@ -187,10 +187,13 @@ async function run() {
 
     const spreadsheetId = extractSpreadsheetId(sheetParam);
 
-    // Resolve credentials
-    const defaultCredsPath = fs.existsSync('/home/thai.hoang.dinh/VNTEST/.agent/skills/google_sheets_integration/credentials/service_account.json')
-      ? '/home/thai.hoang.dinh/VNTEST/.agent/skills/google_sheets_integration/credentials/service_account.json'
-      : '/home/thai.hoang.dinh/Downloads/angelic-bee-497009-i4-bd9614749d55.json';
+    // Resolve credentials dynamically across Windows/Linux workspace layouts
+    const credCandidates = [
+      path.join(__dirname, '..', '..', 'google_sheets_integration', 'credentials', 'service_account.json'),
+      path.join(process.cwd(), '.agent', 'skills', 'google_sheets_integration', 'credentials', 'service_account.json'),
+      path.join(__dirname, '..', 'credentials', 'service_account.json')
+    ];
+    const defaultCredsPath = credCandidates.find(p => fs.existsSync(p)) || credCandidates[0];
     const credsPath = args.creds || process.env.GOOGLE_APPLICATION_CREDENTIALS || defaultCredsPath;
     if (!fs.existsSync(credsPath)) {
       console.error(`Google credentials file not found at: ${credsPath}`);

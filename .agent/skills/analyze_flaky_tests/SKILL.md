@@ -1,9 +1,7 @@
 ---
-description: Phân tích automation tests không ổn định (flaky), xác định root cause và tự động khắc phục. Hỗ trợ 2 mode — ANALYZE (chỉ báo cáo) và FIX (báo cáo + tự sửa code).
-skills:
-  - flaky_test_analyzer
-  - smart_locator_agent
-  - locator_healer_agent
+name: analyze_flaky_tests
+description: >-
+  Phân tích automation tests không ổn định (flaky), xác định root cause và tự động khắc phục. Hỗ trợ 2 mode — ANALYZE (chỉ báo cáo) và FIX (báo cáo + tự sửa code).
 ---
 
 # Workflow: Phân Tích & Khắc Phục Flaky Tests

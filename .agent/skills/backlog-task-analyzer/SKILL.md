@@ -1,6 +1,12 @@
 ---
 name: backlog-task-analyzer
-description: Đọc task từ link/key Backlog, phân tích và giải thích yêu cầu nghiệp vụ một cách chi tiết, dễ hiểu, sau đó tự động sinh bộ manual test cases đầy đủ các trường hợp (Happy path, Negative, Boundary, Edge cases, UI/UX, Authorization) theo chuẩn bảng Markdown. Kích hoạt khi người dùng dán link Backlog (e.g., https://xxx.backlog.com/view/PROJ-123), nhắc tới issue key (e.g. PROJ-123), hoặc yêu cầu "đọc task backlog", "phân tích task backlog", "lên testcase từ link backlog", "đọc link backlog phân tích và tạo testcase".
+description: >-
+  Đọc task từ link/key Backlog, phân tích và giải thích yêu cầu nghiệp vụ một cách chi tiết,
+  dễ hiểu, sau đó tự động sinh bộ manual test cases đầy đủ các trường hợp (Happy path, Negative,
+  Boundary, Edge cases, UI/UX, Authorization) theo chuẩn bảng Markdown. Kích hoạt khi người dùng
+  dán link Backlog (e.g., https://xxx.backlog.com/view/PROJ-123), nhắc tới issue key (e.g. PROJ-123),
+  hoặc yêu cầu "đọc task backlog", "phân tích task backlog", "lên testcase từ link backlog",
+  "đọc link backlog phân tích và tạo testcase".
 ---
 
 # Backlog Task Analyzer & Test Case Generator

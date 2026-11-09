@@ -1,4 +1,3 @@
-```markdown
 ---
 name: pm-estimation
 description: Creates project estimation from customer requirements. Use when user says "estimate project", "create estimation", "estimate effort", "project quote", or when PM/TL needs cost/time estimation. Supports PRD, Figma, wireframes, and requirement docs.
@@ -403,5 +402,3 @@ project-management/
 - [ ] Risks identified?
 - [ ] Out-of-scope items listed?
 - [ ] Reviewed with tech lead/team?
-
-```
