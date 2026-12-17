@@ -1,9 +1,7 @@
 ---
-description: Sinh test data cho ma trận kết hợp đa chiều bằng pipeline chạy thật qua nhiều modules. Input từ /generate_cross_module_test_plan.
-skills:
-  - test_data_generator
-  - ui_debug_agent
-  - qa_automation_engineer
+name: generate_combinatorial_test_data
+description: >-
+  Sinh test data cho ma trận kết hợp đa chiều bằng pipeline chạy thật qua nhiều modules. Input từ /generate_cross_module_test_plan.
 ---
 
 # /generate_combinatorial_test_data — Sinh Test Data Cho Ma Trận Kết Hợp

@@ -1,5 +1,5 @@
 ---
-name: Google Sheets Integration
+name: google_sheets_integration
 description: Đẩy test cases dạng bảng Markdown trực tiếp lên Google Sheets dự án VNTEST một cách linh động, thông minh, đúng chuẩn 15 cột A-O.
 ---
 

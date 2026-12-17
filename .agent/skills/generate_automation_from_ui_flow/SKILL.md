@@ -1,9 +1,7 @@
 ---
-description: Thực thi UI flow trực tiếp trên browser, thu thập locators từ DOM thực tế, và sinh automation scripts. Hỗ trợ Playwright, Selenium, Appium.
-skills:
-  - ui_debug_agent
-  - smart_locator_agent
-  - qa_automation_engineer
+name: generate_automation_from_ui_flow
+description: >-
+  Thực thi UI flow trực tiếp trên browser, thu thập locators từ DOM thực tế, và sinh automation scripts. Hỗ trợ Playwright, Selenium, Appium.
 ---
 
 # Workflow: Sinh Automation từ UI Flow

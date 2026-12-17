@@ -1,8 +1,7 @@
 ---
-description: Sinh test data có cấu trúc, unique, traceable cho test cases. Hỗ trợ UI forms, API payloads, data-driven tests.
-skills:
-  - test_data_generator
-  - qa_automation_engineer
+name: generate_test_data
+description: >-
+  Sinh test data có cấu trúc, unique, traceable cho test cases. Hỗ trợ UI forms, API payloads, data-driven tests.
 ---
 
 # /generate_test_data — Sinh Test Data Có Cấu Trúc

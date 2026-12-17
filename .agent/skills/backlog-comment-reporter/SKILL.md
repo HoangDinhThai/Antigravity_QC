@@ -16,7 +16,7 @@ Skill này quy định quy trình thực thi và điều phối việc soạn th
 ## 📜 RULE REFERENCE
 
 Tất cả các quy tắc chi tiết về cấu trúc comment, cú pháp ảnh Backlog, khoảng trống dòng, tag notification và quy trình phê duyệt bản nháp được quy định tại:
-👉 **[Quy tắc Backlog Comment Reporting](file:///home/thai.hoang.dinh/SDR/.agent/rules/backlog_comment_rules.md)**
+👉 **[Quy tắc Backlog Comment Reporting](../backlog-issue-manager/references/13-case-add-comment.md)** và **[GEMINI.md](../../../GEMINI.md)**
 
 ---
 

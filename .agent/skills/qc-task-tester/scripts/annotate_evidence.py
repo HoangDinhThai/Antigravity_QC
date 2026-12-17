@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 def get_font(size=16):
     font_paths = [
+        'C:/Windows/Fonts/arialbd.ttf',
+        'C:/Windows/Fonts/segoeui.ttf',
         '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
         '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
         '/usr/share/fonts/truetype/freefont/FreeSansBold.ttf',

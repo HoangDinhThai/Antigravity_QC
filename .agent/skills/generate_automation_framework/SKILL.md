@@ -1,8 +1,7 @@
 ---
-description: Thiết kế và scaffold automation framework hoàn chỉnh. Hỗ trợ Playwright, Selenium, Appium — Web, Mobile, API.
-skills:
-  - framework_architect
-  - qa_automation_engineer
+name: generate_automation_framework
+description: >-
+  Thiết kế và scaffold automation framework hoàn chỉnh. Hỗ trợ Playwright, Selenium, Appium — Web, Mobile, API.
 ---
 
 # Workflow: Thiết Kế Automation Framework

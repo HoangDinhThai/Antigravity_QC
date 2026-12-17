@@ -1,8 +1,7 @@
 ---
-description: Sinh API test cases và automation scripts từ Swagger/OpenAPI specification. Hỗ trợ 2 mode — SPEC (chỉ test cases) và FULL (test cases + automation scripts).
-skills:
-  - qa_automation_engineer
-  - test_data_generator
+name: generate_api_tests_from_swagger
+description: >-
+  Sinh API test cases và automation scripts từ Swagger/OpenAPI specification. Hỗ trợ 2 mode — SPEC (chỉ test cases) và FULL (test cases + automation scripts).
 ---
 
 # Workflow: Sinh API Tests từ Swagger/OpenAPI

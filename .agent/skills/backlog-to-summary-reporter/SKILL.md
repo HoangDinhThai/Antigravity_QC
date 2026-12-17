@@ -51,11 +51,11 @@ Sử dụng công cụ `run_command` để thực thi script Node.js đi kèm tr
 
 **Lệnh thực thi mẫu:**
 ```bash
-node c:\Users\minh.nguyen\Documents\IHC\skills-20260312-151912\.agent\skills\backlog-to-summary-reporter\scripts\export_bugs.js --project <projectKey> --start <startDate> --end <endDate> --sheet "<sheetUrlOrId>" --tab "<tabName>"
+node .agent/skills/backlog-to-summary-reporter/scripts/export_bugs.js --project <projectKey> --start <startDate> --end <endDate> --sheet "<sheetUrlOrId>" --tab "<tabName>"
 ```
 
 **Cách hoạt động của script:**
-1. **Xác thực tự động**: Sử dụng file credentials dịch vụ Google Sheet tại đường dẫn mặc định `C:/Users/minh.nguyen/Documents/mcp-minhnt97-1a99840a5f64.json`.
+1. **Xác thực tự động**: Sử dụng file credentials dịch vụ Google Sheet tại đường dẫn `.agent/skills/google_sheets_integration/credentials/service_account.json` (hoặc biến môi trường `GOOGLE_APPLICATION_CREDENTIALS` / tham số `--creds`).
 2. **Tìm nạp Bug**: Gọi API của Backlog tìm tất cả các bug thuộc dự án chỉ định trong khoảng thời gian yêu cầu.
 3. **Đọc dữ liệu hiện tại**: Đọc trang tính bắt đầu từ ô `A9` để tính toán số lượng hàng hiện có.
 4. **Ghi tiếp (Append)**: Xác định hàng trống đầu tiên (bằng cách lấy `9 + số_hàng_hiện_tại`) và thực hiện ghi toàn bộ dữ liệu mới tìm được từ Backlog từ hàng đó. Toàn bộ hàng cũ và thứ tự cũ được giữ nguyên vẹn.

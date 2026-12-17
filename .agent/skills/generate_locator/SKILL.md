@@ -1,8 +1,7 @@
 ---
-description: Sinh locator ổn định cho UI element. Hỗ trợ Playwright, Selenium, Appium.
-skills:
-  - smart_locator_agent
-  - ui_debug_agent
+name: generate_locator
+description: >-
+  Sinh locator ổn định cho UI element. Hỗ trợ Playwright, Selenium, Appium.
 ---
 
 # /generate_locator — Sinh Locator Ổn Định Cho UI Automation

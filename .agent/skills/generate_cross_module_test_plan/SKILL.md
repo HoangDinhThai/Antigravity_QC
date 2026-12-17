@@ -1,8 +1,7 @@
 ---
-description: Phân tích tính năng đi qua nhiều modules nối tiếp, xây dựng Module Map + Dimension Catalog, và sinh ma trận kết hợp (Pairwise/Business-critical/Full Cartesian). Hỗ trợ 2 modes — DOCUMENT (từ tài liệu) và BROWSER (inspect DOM thực tế).
-skills:
-  - qa_automation_engineer
-  - requirements_analyzer
+name: generate_cross_module_test_plan
+description: >-
+  Phân tích tính năng đi qua nhiều modules nối tiếp, xây dựng Module Map + Dimension Catalog, và sinh ma trận kết hợp (Pairwise/Business-critical/Full Cartesian). Hỗ trợ 2 modes — DOCUMENT (từ tài liệu) và BROWSER (inspect DOM thực tế).
 ---
 
 # /generate_cross_module_test_plan — Phân Tích Cross-Module & Sinh Ma Trận Kết Hợp
