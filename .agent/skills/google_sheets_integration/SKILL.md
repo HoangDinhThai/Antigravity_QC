@@ -29,7 +29,7 @@ Hệ thống tự động bóc tách từng dòng dữ liệu của bảng Markd
 | **L** | **Bug_ID** | Để trống | Giữ trống `""` để Tester điền khi bắt gặp lỗi trong quá trình thực thi. |
 | **M** | **Tester** | Tên Tester | Mặc định điền mã Tester (ví dụ: `ThaiHD`) tại dòng đầu tiên và **bắt buộc tự động gộp ô (Merge Cells) toàn bộ** theo chiều dọc từ dòng đầu đến dòng cuối của bảng test case. Căn giữa (Center & Middle), in đậm (Bold), đóng viền khung. |
 | **N** | **Test Date** | Để trống | Giữ trống `""` để Tester ghi ngày khi chạy kiểm thử thực tế. |
-| **O** | **Comments** | Cột `TC ID` | Điền mã kịch bản gốc (Ví dụ: `VNTEST_PERSONNEL_DETAIL_TC_001`). |
+| **O** | **Comments** | Ghi chú kiểm thử | Chỉ ghi chú thật ngắn, dễ hiểu, đúng trọng tâm; không kèm mã ca. Giữ nguyên ghi chú hiện có nếu ngoài phạm vi sửa. |
 
 ---
 
@@ -49,16 +49,37 @@ Trước khi ghi vào Google Sheets, hệ thống tự động xử lý làm s�
 
 ## 3. Cơ Chế Xử Lý Bảng Tính Thông Minh (Smart Sheet Engine)
 
+### Quy tắc bắt buộc: bổ sung, chỉnh sửa và ghi kết quả
+
+- **Bổ sung ca:** Đặt ca mới vào đúng nhóm Feature hiện có, không dồn xuống cuối bảng. Khi cần chèn hoặc di chuyển dòng, giữ mã ca và toàn bộ kết quả, ghi chú, thông tin gắn với đúng ca; kiểm tra lại sau khi thực hiện.
+- **Chỉnh sửa ca:** Chỉ sửa đúng các ca và nội dung người dùng yêu cầu; giữ nguyên các ca khác, thông tin đầu trang, tên tab, trạng thái Web, Bug_ID, Tester, Test Date, Comments, định dạng và dữ liệu còn lại. Không viết lại toàn bộ bảng hoặc đặt lại kết quả. Nếu cần thay đổi ô gộp hoặc cấu trúc để sửa an toàn, giới hạn trong phạm vi cần thiết và bảo toàn dữ liệu; nếu không thể bảo đảm thì dừng và hỏi người dùng. Các quy trình làm sạch, bỏ gộp và ghi mới toàn vùng bên dưới chỉ áp dụng khi thực sự ghi mới toàn bộ vùng dữ liệu theo phạm vi được phép, không áp dụng máy móc cho sửa từng ca.
+- **Ca chưa đủ điều kiện:** Giữ trạng thái `UnTest` và không ghi Test Date; ghi chú lý do khi cần, sau khi kết quả được duyệt. Không tự xóa kết quả hoặc ngày đã có của lần chạy trước; báo người dùng nếu trạng thái hiện tại không phù hợp.
+- **Comments:** Chỉ ghi nội dung ghi chú cực kỳ ngắn gọn, dễ hiểu, đúng trọng tâm; cấm viết dài dòng hoặc kèm dòng mã ca. Không tự xóa mã ca hoặc thông tin đang có ngoài phạm vi được yêu cầu; khi cần lưu mã ca hãy bảo toàn và xác định vị trí phù hợp trước khi thay đổi.
+- Trước khi ghi, đối chiếu hiện trạng và phạm vi thay đổi; sau khi ghi, đọc lại các ô đã sửa và các thông tin liên quan để xác minh không làm mất dữ liệu. Không dùng trực tiếp tập lệnh nếu tập lệnh tự ghi lại toàn bảng, đưa mã ca vào Comments hoặc không giữ được thông tin ngoài phạm vi sửa. Chọn cách cập nhật đúng phạm vi; nếu không thể, dừng và báo người dùng.
+
+### Quy tắc bắt buộc: tên trang tính và thông tin đầu trang
+
+Khi tạo trang tính hoặc sử dụng trang mẫu để đẩy bộ test case, phải kiểm tra và cập nhật đúng **tên tab trang tính** cùng các thông tin đầu trang dưới đây cho bộ test case thực tế; không giữ thông tin của trang mẫu một cách mặc định:
+
+- **Project Name:** tên dự án tương ứng.
+- **Module:** tên chức năng đang kiểm thử; thống nhất với tên chức năng trong tab và cột Module của bảng. Tab có thể có số thứ tự theo quy ước dự án; cột Module không chứa số thứ tự.
+- **Creator:** người tạo bộ test case theo thông tin được cung cấp; dùng người tạo mặc định của dự án nếu đã xác định; không tự suy đoán nếu chưa rõ.
+- **Start Date và End Date:** ngày bắt đầu và kết thúc soạn bộ test case, không phải ngày thực thi. Khi chỉ sửa nội dung bộ ca đã có, giữ nguyên các ngày này trừ khi người dùng yêu cầu sửa. Không tự suy đoán ngày chưa biết; hỏi người dùng khi cần.
+
+Trước khi ghi, xác định đúng trang tính đích và đối chiếu thông tin hiện có, bản xem trước và phạm vi thay đổi; không tự ghi đè dữ liệu ngoài phạm vi được yêu cầu. Sau khi ghi, đọc lại và xác nhận tên tab, năm trường đầu trang và Module trong bảng nhất quán, chính xác. Nếu không thể cập nhật hoặc xác minh, báo rõ thay vì tuyên bố đã hoàn tất. Không giả định script tự thực hiện việc này: kiểm tra kết quả và thực hiện bước cập nhật riêng nếu cần.
+
+### Xử lý khi ghi bộ ca mới
+
 1. **Phân tích Sheet ID, GID & Tự Động Đổi Tên Tab Sheet:**
    - Trích xuất `Spreadsheet ID` và `GID` trực tiếp từ URL Google Sheet cung cấp.
    - Tìm chính xác trang tính (tab sheet) khớp với `GID`, không phụ thuộc vào thứ tự tab.
-   - **Tự động đổi tên Sheet:** Cập nhật ngay tên của tab sheet (sheet title) thành tên Module đang phân tích (lấy từ tham số `--module` hoặc tự động nhận diện từ tiêu đề kịch bản Markdown).
+   - **Đặt tên tab khi tạo bộ ca mới hoặc dùng tab mẫu:** Dùng tên chức năng đã xác nhận và giữ số thứ tự nếu quy ước dự án yêu cầu. Khi chỉ sửa ca trong bảng hiện có, giữ nguyên tên tab.
 2. **Bảo vệ Metadata & Nhận diện Hàng Tiêu Đề:**
    - Dòng 1 đến dòng 10 thường là thông tin dự án, tiêu chuẩn, ký hiệu viết tắt.
    - Quét nhận diện dòng tiêu đề thực tế (thường nằm tại dòng 11 chứa `No. ID`, `Module`, `Feature`...).
    - Bắt đầu ghi dữ liệu từ dòng 12 (`A12:O...`), hoặc tìm dòng trống đầu tiên bên dưới vùng dữ liệu đã có để ghi nối tiếp (append).
 3. **Tự động Unmerge vùng dữ liệu cũ:**
-   - Nếu trong vùng dữ liệu (từ dòng 11 trở xuống) có các ô bị gộp (merge) do thao tác hoặc template trước đó để lại, script **bắt buộc tự động unmerge toàn bộ** để giải phóng ô trước khi ghi dữ liệu mới, ngăn ngừa triệt để lỗi ghi đè dữ liệu hoặc mất/nuốt giá trị.
+   - Chỉ bỏ gộp toàn vùng khi đã xác định phạm vi là ghi mới toàn bộ vùng đó. Khi bổ sung hoặc sửa ca trong bảng hiện có, chỉ điều chỉnh ô gộp bị ảnh hưởng và bảo toàn dữ liệu, định dạng bên ngoài phạm vi.
 4. **Cơ chế Batch Update chống Timeout:**
    - Khi số lượng test cases lớn (từ 50 đến 200+ cases), script tự động chia thành các batch nhỏ từ 30 đến 50 dòng mỗi đợt gọi API Google Sheets để đảm bảo tốc độ và tránh bị timeout kết nối.
 5. **Tự Động Gộp Ô (Merge Cells) & Định Dạng Chuẩn Cột Feature (C), Title_1 (D), Pre-Condition (F), Module (B) và Tester (M):**
@@ -85,7 +106,7 @@ Trước khi ghi vào Google Sheets, hệ thống tự động xử lý làm s�
      - ❌ **CẤM tự ý thay đổi màu sắc** khác với form mẫu chuẩn của dự án.
 7. **Tự Động Cắt Tỉa & Xóa Sạch Hàng Trống Thừa Phía Dưới Bảng (Trim Trailing Empty Rows):**
    - **Tuyệt đối CẤM để thừa khoảng trống trắng bên dưới bảng test cases:** Bảng kết thúc ở dòng nào thì sheet phải dừng khít đúng ở dòng đó. Việc để thừa hàng chục hàng trắng bên dưới làm mất tính chuyên nghiệp và gây xấu giao diện.
-   - **Cơ chế kỹ thuật tự động:** Sau khi đẩy dữ liệu hoặc chỉnh sửa testcase, script tự động kiểm tra số lượng dòng hiện tại của sheet (`rowCount`). Nếu `rowCount > (endDataRow - 1)` (tức là dòng cuối cùng của bảng dữ liệu), script tự động phát lệnh `deleteDimension: { dimension: 'ROWS', startIndex: endDataRow - 1, endIndex: rowCount }` để xóa sạch toàn bộ hàng thừa, đảm bảo sheet vừa khít 100% với bảng testcase.
+   - **Cơ chế kỹ thuật tự động:** Khi ghi bộ ca mới, chỉ xóa hàng trống bên dưới sau khi xác minh không chứa dữ liệu hoặc công thức cần giữ. Không cắt hàng khi chỉ chỉnh sửa ca. Khi được phép cắt hàng, kiểm tra số lượng dòng hiện tại của sheet (`rowCount`). Nếu `rowCount > (endDataRow - 1)` (tức là dòng cuối cùng của bảng dữ liệu), script tự động phát lệnh `deleteDimension: { dimension: 'ROWS', startIndex: endDataRow - 1, endIndex: rowCount }` để xóa sạch toàn bộ hàng thừa, đảm bảo sheet vừa khít 100% với bảng testcase.
 
 ---
 
