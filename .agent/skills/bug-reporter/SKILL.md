@@ -25,6 +25,13 @@ Use for QC free-text bug reports with image/video evidence.
 - **TUYỆT ĐỐI KHÔNG** chỉ xuất bản nháp ra khung chat mà bỏ quên bước ghi file `.md`.
 - Trình bày đường dẫn file `.md` đã lưu cùng nội dung bản nháp ra chat để QC kiểm tra và phê duyệt.
 
+## Quy tắc bắt buộc: người được giao xử lý Bug
+
+- Khi người dùng cung cấp task cha, đọc thông tin task cha trên Backlog và lấy **người được giao xử lý hiện tại** của task cha làm người được giao xử lý Bug. Ghi rõ người này trong bản nháp để người dùng duyệt.
+- Khi tạo Bug đã được duyệt, truyền đúng người được giao xử lý vào trường người phụ trách và kiểm tra lại sau khi tạo; không để trống hoặc tự suy đoán từ người tạo, người bình luận hay tên hiển thị chưa xác minh.
+- Nếu task cha không có người được giao, không đọc được thông tin, hoặc không xác định được tài khoản tương ứng, hỏi người dùng chỉ định người xử lý trước khi tạo Bug; không tự tạo Bug với trường này để trống. Nếu người dùng chỉ định người khác, thực hiện theo chỉ định đó.
+- Quy tắc này không thay thế bước duyệt: chỉ tạo Bug trên Backlog sau khi người dùng phê duyệt bản nháp.
+
 ## Classification Principles (Nguyên Tắc Phân Loại Bug)
 
 Xem chi tiết đầy đủ tại `references/bug_rules.md`:
