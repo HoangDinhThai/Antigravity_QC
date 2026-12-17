@@ -124,7 +124,7 @@ Mô tả rõ các nút: `[Lưu]`, `[Lưu & tạo tiếp]`, `[Hủy]`, `[Đóng]`
 
 #### 9. YÊU CẦU PHI CHỨC NĂNG & TRẢI NGHIỆM NGƯỜI DÙNG (NON-FUNCTIONAL REQUIREMENTS)
 - Tốc độ phản hồi API (< 500ms khi lưu dữ liệu bình thường).
-- Cơ chế bảo vệ dữ liệu chưa lưu (`Unsaved Changes Guard`): Bật popup cảnh báo khi form bẩn (`isDirty`).
+- Cơ chế bảo vệ dữ liệu chưa lưu (`Unsaved Changes Guard`): Bật popup cảnh báo khi biểu mẫu có thay đổi chưa lưu (`isDirty`).
 - Bảo mật: Mật khẩu mã hóa Bcrypt/Argon2, tuyệt đối không trả về phía client trong API chi tiết.
 - Tính tiện dụng: Hỗ trợ phím tắt (`Enter` submit, `Esc` đóng modal), auto-focus vào ô đầu tiên.
 

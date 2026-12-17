@@ -86,6 +86,7 @@ function updateSummarySheet() {
     if (/^\d+$/.test(name)) return false; // Loại bỏ các sheet tạm/nháp như '3', '4', '5'
     const upper = name.toUpperCase();
     if (upper === summarySheet.getName().trim().toUpperCase()) return false;
+    if (upper.startsWith('COPY OF') || upper.startsWith('BẢN SAO')) return false;
     for (const ex of EXCLUDE_SHEETS) {
       if (upper === ex || upper.startsWith(ex + '_') || upper.startsWith(ex + ' ')) return false;
     }
@@ -118,12 +119,16 @@ function updateSummarySheet() {
   const COL_START = 2;       // Cột B (No)
   const NUM_COLS = 7;        // 7 cột: B (No) đến H (Number of test cases)
 
-  // Dọn dẹp dữ liệu và unmerge các dòng cũ từ dòng 14 trở xuống
+  // Dọn dẹp toàn bộ dữ liệu, định dạng và unmerge các dòng cũ từ dòng 14 trở xuống (tính từ cột A)
   const maxRows = summarySheet.getMaxRows();
   if (maxRows >= START_ROW) {
-    const clearRange = summarySheet.getRange(START_ROW, COL_START, maxRows - START_ROW + 1, NUM_COLS);
+    const clearCols = Math.max(COL_START + NUM_COLS - 1, summarySheet.getLastColumn());
+    const clearRange = summarySheet.getRange(START_ROW, 1, maxRows - START_ROW + 1, clearCols);
     clearRange.breakApart(); // Unmerge mọi ô cũ
-    clearRange.clear({ contentsOnly: false });
+    clearRange.clear();      // Xóa sạch toàn bộ nội dung, định dạng, validation cũ
+    clearRange.clearContent();
+    clearRange.clearFormat();
+    clearRange.setBackground(null);
   }
 
   // 3. Chuẩn bị dữ liệu và công thức động cho từng module
@@ -135,44 +140,36 @@ function updateSummarySheet() {
     const sheet = moduleSheets[i];
     const sheetName = sheet.getName();
     const sheetId = sheet.getSheetId();
+    const row = START_ROW + i;
 
     const escapedSheetName = sheetName.replace(/'/g, "''");
     const sheetRef = `'${escapedSheetName}'`;
 
-    // Phân tích header dòng 1 của sheet con để xác định cột Total và cột Status
-    let totalCol = 'H';
+    // Nhận diện cột Web/Status của từng sheet dựa trên Header dòng 11 (mặc định cột K)
     let statusCol = 'K';
-
     try {
-      const topRowValues = sheet.getRange(1, 1, 2, Math.min(sheet.getLastColumn(), 15)).getFormulas();
-      const topRowTexts = sheet.getRange(1, 1, 2, Math.min(sheet.getLastColumn(), 15)).getValues();
-      const r0Formulas = topRowValues[0] || [];
-      const r0Texts = topRowTexts[0] || [];
-
-      for (let c = 0; c < r0Texts.length; c++) {
-        const formula = String(r0Formulas[c] || '');
-        const text = String(r0Texts[c] || '').trim().toLowerCase();
-
-        if (formula.startsWith('=SUM(')) {
-          totalCol = colIndexToLetter(c);
-        }
-        if (text === 'passed' && c + 1 < sheet.getLastColumn()) {
-          statusCol = colIndexToLetter(c + 1);
+      const lastCol = Math.min(Math.max(sheet.getLastColumn(), 11), 17);
+      if (sheet.getMaxRows() >= 11 && lastCol >= 1) {
+        const headerRow = sheet.getRange(11, 1, 1, lastCol).getValues()[0] || [];
+        for (let c = 0; c < headerRow.length; c++) {
+          const colName = String(headerRow[c] || '').trim().toLowerCase();
+          if (['web', 'status', 'kết quả'].includes(colName)) {
+            statusCol = colIndexToLetter(c);
+            break;
+          }
         }
       }
     } catch (e) {
-      // Fallback mặc định
-      totalCol = 'H';
       statusCol = 'K';
     }
 
     const colNo = `=row()-13`;
     const formulaC = `=HYPERLINK("#gid=${sheetId}","${sheetName.replace(/"/g, '""')}")`;
-    const formulaD = `=${sheetRef}!${statusCol}1+${sheetRef}!${statusCol}4+${sheetRef}!${statusCol}7`;
-    const formulaE = `=${sheetRef}!${statusCol}2+${sheetRef}!${statusCol}5+${sheetRef}!${statusCol}8`;
-    const formulaF = `=${sheetRef}!${statusCol}3+${sheetRef}!${statusCol}6+${sheetRef}!${statusCol}9`;
-    const formulaG = `0`;
-    const formulaH = `=${sheetRef}!${totalCol}1`;
+    const formulaD = `=COUNTIF(${sheetRef}!${statusCol}12:${statusCol}, "Pass") + COUNTIF(${sheetRef}!${statusCol}12:${statusCol}, "Passed")`;
+    const formulaE = `=COUNTIF(${sheetRef}!${statusCol}12:${statusCol}, "Fail") + COUNTIF(${sheetRef}!${statusCol}12:${statusCol}, "Failed")`;
+    const formulaG = `=COUNTIF(${sheetRef}!${statusCol}12:${statusCol}, "N/A") + COUNTIF(${sheetRef}!${statusCol}12:${statusCol}, "NA")`;
+    const formulaH = `=IF(COUNTA(${sheetRef}!A12:A)>0, COUNTA(${sheetRef}!A12:A), COUNTA(${sheetRef}!${statusCol}12:${statusCol}))`;
+    const formulaF = `=MAX(0, H${row} - D${row} - E${row} - G${row})`;
 
     formulas.push([
       colNo,      // Col B
@@ -197,13 +194,16 @@ function updateSummarySheet() {
   const dataRange = summarySheet.getRange(START_ROW, COL_START, numModules, NUM_COLS);
   dataRange.setFormulas(formulas);
 
-  // Định dạng font chữ và căn lề
-  dataRange.setFontFamily('Arial');
-  dataRange.setFontSize(10);
-  dataRange.setVerticalAlignment('middle');
-  summarySheet.getRange(START_ROW, 2, numModules, 1).setHorizontalAlignment('center'); // Cột B: Giữa
-  summarySheet.getRange(START_ROW, 3, numModules, 1).setHorizontalAlignment('left').setFontLine('none');   // Cột C: Trái & KHÔNG gạch dưới
-  summarySheet.getRange(START_ROW, 4, numModules, 5).setHorizontalAlignment('center'); // Cột D-H: Giữa
+  // Định dạng font chữ, màu sắc, kiểu số và căn lề (reset sạch để không dính format cũ)
+  dataRange.setFontFamily('Arial')
+    .setFontSize(10)
+    .setFontWeight('normal')
+    .setFontColor('#000000')
+    .setBackground(null)
+    .setVerticalAlignment('middle');
+  summarySheet.getRange(START_ROW, 2, numModules, 1).setHorizontalAlignment('center').setNumberFormat('0'); // Cột B: Giữa
+  summarySheet.getRange(START_ROW, 3, numModules, 1).setHorizontalAlignment('left').setFontColor('#1155CC').setFontLine('none'); // Cột C: Trái & KHÔNG gạch dưới
+  summarySheet.getRange(START_ROW, 4, numModules, 5).setHorizontalAlignment('center').setNumberFormat('#,##0'); // Cột D-H: Giữa, số nguyên
 
   // Kẻ viền nét đứt (DOTTED) cho các ô dữ liệu
   dataRange.setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.DOTTED);
@@ -224,11 +224,15 @@ function updateSummarySheet() {
   summarySheet.getRange(subTotalRow, 7).setFormula(`=SUM(G${START_ROW}:G${lastDataRow})`);
   summarySheet.getRange(subTotalRow, 8).setFormula(`=SUM(H${START_ROW}:H${lastDataRow})`);
 
-  // Định dạng Sub total: Nền hồng phấn (#EDD8DC), in đậm, viền nét liền
-  subTotalRange.setFontFamily('Arial').setFontSize(10).setFontWeight('bold');
-  subTotalRange.setBackground('#EDD8DC').setVerticalAlignment('middle');
+  // Định dạng Sub total: Nền hồng phấn (#EDD8DC), chữ đen in đậm, số nguyên, viền nét liền
+  subTotalRange.setFontFamily('Arial')
+    .setFontSize(10)
+    .setFontWeight('bold')
+    .setFontColor('#000000')
+    .setBackground('#EDD8DC')
+    .setVerticalAlignment('middle');
   summarySheet.getRange(subTotalRow, 2).setHorizontalAlignment('center');
-  summarySheet.getRange(subTotalRow, 4, 1, 5).setHorizontalAlignment('center');
+  summarySheet.getRange(subTotalRow, 4, 1, 5).setHorizontalAlignment('center').setNumberFormat('#,##0');
   subTotalRange.setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
 
   // 6. Phần Thống kê Coverage (dưới Sub total)

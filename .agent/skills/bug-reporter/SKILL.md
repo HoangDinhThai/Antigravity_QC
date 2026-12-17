@@ -16,7 +16,7 @@ Use for QC free-text bug reports with image/video evidence.
 ## Scope
 
 - Only for **Bug** issues.
-- For Feature/Change or JP customer structured flows, use `jp-issue-creator`.
+- For Feature/Change or non-bug Backlog operations, use `backlog-issue-manager`.
 
 ## Mandatory Draft File Rule (Bắt Buộc Xuất File MD)
 

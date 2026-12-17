@@ -712,6 +712,29 @@ def main():
 
     # Tự động cắt tỉa / xóa sạch toàn bộ hàng thừa (empty trailing rows) bên dưới bảng test cases
     final_data_row = end_data_row - 1
+
+    # Cập nhật công thức thống kê tại Header (G1:K9)
+    try:
+        service.spreadsheets().values().update(
+            spreadsheetId=spreadsheet_id,
+            range=f"'{target_title}'!G1:K9",
+            valueInputOption='USER_ENTERED',
+            body={'values': [
+                ["Priority", "=SUM(H2:H4)", "High", "Passed", f'=COUNTIFS(J12:J{final_data_row},"High",K12:K{final_data_row},"Passed")'],
+                ["High", "=SUM(K1:K3)", "", "Failed", f'=COUNTIFS(J12:J{final_data_row},"High",K12:K{final_data_row},"Failed")'],
+                ["Normal", "=SUM(K4:K6)", "", "UnTest", f'=COUNTIFS(J12:J{final_data_row},"High",K12:K{final_data_row},"UnTest")'],
+                ["Low", "=SUM(K7:K9)", "Normal", "Passed", f'=COUNTIFS(J12:J{final_data_row},"Normal",K12:K{final_data_row},"Passed")'],
+                ["", "", "", "Failed", f'=COUNTIFS(J12:J{final_data_row},"Normal",K12:K{final_data_row},"Failed")'],
+                ["", "", "", "UnTest", f'=COUNTIFS(J12:J{final_data_row},"Normal",K12:K{final_data_row},"UnTest")'],
+                ["", "", "Low", "Passed", f'=COUNTIFS(J12:J{final_data_row},"Low",K12:K{final_data_row},"Passed")'],
+                ["", "", "", "Failed", f'=COUNTIFS(J12:J{final_data_row},"Low",K12:K{final_data_row},"Failed")'],
+                ["", "", "", "UnTest", f'=COUNTIFS(J12:J{final_data_row},"Low",K12:K{final_data_row},"UnTest")']
+            ]}
+        ).execute()
+        print(f"Đã cập nhật công thức thống kê Header G1:K9 tới dòng {final_data_row}.")
+    except Exception as stat_err:
+        print(f"Cảnh báo: Không thể cập nhật công thức thống kê Header: {stat_err}", file=sys.stderr)
+
     updated_meta = service.spreadsheets().get(
         spreadsheetId=spreadsheet_id,
         fields='sheets(properties(sheetId,gridProperties(rowCount)))'
