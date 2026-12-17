@@ -331,7 +331,7 @@ Agent sử dụng các kỹ năng chuyên biệt trong `.agent/skills/` tùy the
 | `backlog-task-analyzer` | Đọc task từ link/key Backlog, phân tích nghiệp vụ và tự động sinh bộ manual test cases toàn diện |
 | `google_sheets_integration` | Đẩy test cases dạng bảng Markdown lên Google Sheets dự án VNTEST chuẩn 15 cột A-O (tự động unmerge & gộp ô Feature) |
 
-### 🐛 Nhóm 2: Quản Lý Lỗi & Tích Hợp Backlog / Jira (Bug & Issue Management)
+### 🐛 Nhóm 2: Quản Lý Lỗi & Tích Hợp Backlog (Bug & Issue Management)
 
 | Skill | Vai trò |
 | :--- | :--- |
@@ -339,8 +339,6 @@ Agent sử dụng các kỹ năng chuyên biệt trong `.agent/skills/` tùy the
 | `backlog-issue-manager` | Quản lý toàn diện Backlog API (tạo mới, đồng bộ, cập nhật issue, quản lý comment, điều tra ticket) |
 | `backlog-comment-reporter` | Soạn thảo, chuẩn hóa bản nháp và đẩy comment báo cáo kiểm thử (Test Evidence Report) lên Backlog |
 | `backlog-to-summary-reporter` | Lấy danh sách bug từ dự án Backlog và append/điền vào trang tính Summary của Google Sheet |
-| `jp-issue-creator` | Xử lý yêu cầu/ticket tiếng Nhật từ khách hàng (chuyển tiếp từ Jira/Redmine sang Backlog) |
-| `jira_integration` | Tích hợp Jira/Xray — lấy requirements từ Jira, xác thực Xray và đẩy kết quả test |
 
 ### ⚡ Nhóm 3: Kiểm Thử Tự Động (Automation Testing)
 
@@ -353,16 +351,6 @@ Agent sử dụng các kỹ năng chuyên biệt trong `.agent/skills/` tùy the
 | `locator_healer_agent` | Tự động phát hiện và sửa chữa locator bị hỏng khi UI thay đổi |
 | `test_data_generator` | Sinh test data unique, traceable — hỗ trợ multi-step pipeline & combinatorial data |
 | `flaky_test_analyzer` | Phân tích root cause và khắc phục các test case chạy chập chờn (flaky tests) |
-| `unit-test` | Thiết lập và chạy unit test đa ngôn ngữ/framework (PHP, Node.js, Vue, React) |
-
-### 🛠️ Nhóm 4: Tiện Ích Dự Án & Hệ Thống (Project Utilities & Tools)
-
-| Skill | Vai trò |
-| :--- | :--- |
-| `outline-sync` | Đồng bộ cấu trúc tài liệu giữa Outline cloud và thư mục local |
-| `piranet-devlog` | Ghi nhận giờ làm việc / devlog vào hệ thống Piranet qua MCP tools |
-| `pm-estimation` | Ước lượng effort/chi phí dự án từ tài liệu yêu cầu (PRD, Figma, wireframe) |
-| `skill-creator` | Tạo mới, tối ưu hóa và đánh giá hiệu năng các agent skills |
 
 ## 6. Kế Hoạch Kiểm Thử (Plan Templates)
 

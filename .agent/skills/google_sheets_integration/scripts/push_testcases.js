@@ -888,6 +888,33 @@ async function main() {
 
   // 11.5 Tự động cắt tỉa / xóa sạch toàn bộ hàng thừa (empty trailing rows) bên dưới bảng test cases
   const finalDataRow = endDataRow - 1; // 0-based exclusive -> index của dòng cuối cùng có dữ liệu
+
+  // 11.6 Cập nhật công thức thống kê tại Header (G1:K9)
+  try {
+    const finalRowNumber = finalDataRow; // Số thứ tự dòng cuối cùng (1-based, ví dụ: 70)
+    await sheets.spreadsheets.values.update({
+      spreadsheetId,
+      range: `'${targetSheetTitle}'!G1:K9`,
+      valueInputOption: 'USER_ENTERED',
+      requestBody: {
+        values: [
+          ["Priority", "=SUM(H2:H4)", "High", "Passed", `=COUNTIFS(J12:J${finalRowNumber},"High",K12:K${finalRowNumber},"Passed")`],
+          ["High", "=SUM(K1:K3)", "", "Failed", `=COUNTIFS(J12:J${finalRowNumber},"High",K12:K${finalRowNumber},"Failed")`],
+          ["Normal", "=SUM(K4:K6)", "", "UnTest", `=COUNTIFS(J12:J${finalRowNumber},"High",K12:K${finalRowNumber},"UnTest")`],
+          ["Low", "=SUM(K7:K9)", "Normal", "Passed", `=COUNTIFS(J12:J${finalRowNumber},"Normal",K12:K${finalRowNumber},"Passed")`],
+          ["", "", "", "Failed", `=COUNTIFS(J12:J${finalRowNumber},"Normal",K12:K${finalRowNumber},"Failed")`],
+          ["", "", "", "UnTest", `=COUNTIFS(J12:J${finalRowNumber},"Normal",K12:K${finalRowNumber},"UnTest")`],
+          ["", "", "Low", "Passed", `=COUNTIFS(J12:J${finalRowNumber},"Low",K12:K${finalRowNumber},"Passed")`],
+          ["", "", "", "Failed", `=COUNTIFS(J12:J${finalRowNumber},"Low",K12:K${finalRowNumber},"Failed")`],
+          ["", "", "", "UnTest", `=COUNTIFS(J12:J${finalRowNumber},"Low",K12:K${finalRowNumber},"UnTest")`]
+        ]
+      }
+    });
+    console.log(`Đã cập nhật công thức thống kê Header G1:K9 tới dòng ${finalRowNumber}.`);
+  } catch (statErr) {
+    console.warn(`Cảnh báo: Không thể cập nhật công thức thống kê Header: ${statErr.message}`);
+  }
+
   const updatedMeta = await sheets.spreadsheets.get({
     spreadsheetId,
     fields: 'sheets(properties(sheetId,gridProperties(rowCount)))'
